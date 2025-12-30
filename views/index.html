@@ -1,0 +1,77 @@
+{{define "index.html"}}
+{{template "layout" .}}
+{{end}}
+
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center justify-center gap-2">
+            <i class="ph ph-fire text-orange-500"></i>
+            Habit Tracker
+        </h1>
+        <p class="text-gray-500 mt-1">Build better habits, one day at a time</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div id="stats-section">
+        {{template "stats_card" .}}
+    </div>
+
+    <!-- Add Habit Form -->
+    <div class="glass rounded-xl p-6 shadow-lg border border-white/50">
+        <h2 class="font-semibold text-gray-700 mb-4 flex items-center gap-2">
+            <i class="ph ph-plus-circle text-indigo-500"></i>
+            Add New Habit
+        </h2>
+        <form hx-post="/habits" hx-target="#habits-list" hx-swap="afterbegin" hx-on::after-settle="this.reset(); document.getElementById('empty-msg')?.remove(); htmx.ajax('GET', '/stats', '#stats-section')">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <input type="text" name="title" placeholder="Habit name..." required
+                    class="md:col-span-2 px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none">
+                <select name="frequency" class="px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                </select>
+            </div>
+            <button type="submit" class="mt-4 w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold transition flex items-center justify-center gap-2 shadow-md hover:shadow-lg">
+                <i class="ph ph-plus text-lg"></i>
+                Add Habit
+            </button>
+        </form>
+    </div>
+
+    <!-- Habits List -->
+    <div class="glass rounded-xl p-6 shadow-lg border border-white/50">
+        <h2 class="font-semibold text-gray-700 mb-4 flex items-center gap-2">
+            <i class="ph ph-list-checks text-indigo-500"></i>
+            Your Habits
+        </h2>
+        <div id="habits-list" class="space-y-3">
+            {{if .Habits}}
+                {{range .Habits}}
+                    {{template "habit_item" .}}
+                {{end}}
+            {{else}}
+                <p id="empty-msg" class="text-gray-400 text-center py-8">No habits yet. Add one above!</p>
+            {{end}}
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{define "stats_card"}}
+<div class="grid grid-cols-3 gap-4">
+    <div class="glass rounded-xl p-4 shadow-md border border-white/50 text-center">
+        <p class="text-gray-500 text-sm">Today</p>
+        <p class="text-2xl font-bold text-indigo-600">{{printf "%.0f" .TodayRate}}%</p>
+    </div>
+    <div class="glass rounded-xl p-4 shadow-md border border-white/50 text-center">
+        <p class="text-gray-500 text-sm">This Week</p>
+        <p class="text-2xl font-bold text-purple-600">{{printf "%.0f" .WeeklyRate}}%</p>
+    </div>
+    <div class="glass rounded-xl p-4 shadow-md border border-white/50 text-center">
+        <p class="text-gray-500 text-sm">Total Habits</p>
+        <p class="text-2xl font-bold text-pink-600">{{.TotalHabits}}</p>
+    </div>
+</div>
+{{end}}

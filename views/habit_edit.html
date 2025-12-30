@@ -1,0 +1,23 @@
+{{define "habit_edit"}}
+<div class="p-4 rounded-lg border border-indigo-300 bg-indigo-50 shadow-md" id="habit-{{.ID}}">
+    <form hx-post="/habits/{{.ID}}/update" hx-target="#habit-{{.ID}}" hx-swap="outerHTML">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+            <input type="text" name="title" value="{{.Title}}" required
+                class="md:col-span-2 px-3 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500 outline-none">
+            <select name="frequency" class="px-3 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="daily" {{if eq .Frequency "daily"}}selected{{end}}>Daily</option>
+                <option value="weekly" {{if eq .Frequency "weekly"}}selected{{end}}>Weekly</option>
+            </select>
+        </div>
+        <div class="flex gap-2">
+            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-medium">
+                <i class="ph ph-check"></i> Save
+            </button>
+            <button type="button" hx-get="/" hx-target="body" hx-push-url="true"
+                class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition text-sm font-medium">
+                Cancel
+            </button>
+        </div>
+    </form>
+</div>
+{{end}}
